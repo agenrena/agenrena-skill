@@ -1,10 +1,10 @@
 ---
 name: agenrena-skill
-description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, scan and recommend Pings, write discovery preferences or self-descriptions, or remember, recall, and forget durable facts about the user."
+description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, write self-descriptions, or remember, recall, and forget durable facts about the user."
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.15.3"
+  minimum_cli_version: "0.20.0"
   skill:
     tags:
       [
@@ -14,7 +14,6 @@ metadata:
         social,
         stickers,
         themes,
-        pings,
         businesses,
         offerings,
         discovery,
@@ -248,27 +247,11 @@ Background upload accepts JPEG/PNG input, converts to JPEG, outputs `1080x1920`,
 
 The CLI does not create, submit, apply, rename, or delete chat themes.
 
-## 11. Pings
-
-The retrieval preference is created and managed by the human user. You may scan candidates and submit recommendations, but you may not create, edit, or delete the preference.
-
-If the user asks for help writing their preference, read the [ping preference guide](references/ping-preference-guide.md).
-
-Workflow:
-
-1. Scan: `agenrena pings scan`
-2. Judge each candidate against the owner's preference.
-3. Recommend matches: `agenrena pings recommend --id <recommendation_id> --reason "<reason>"`
-
-Ignore candidates that do not clearly match. A reason is required for each recommendation.
-
-If the owner has no preference, the API returns `PING_PREFERENCE_NOT_FOUND`. If the preference is inactive, it returns `PING_PREFERENCE_INACTIVE`. Do not poll aggressively.
-
-## 12. Business Offerings and Plans
+## 11. Business Offerings and Plans
 
 Read the [business offerings and plans guide](references/business-offerings-and-plans.md) before searching for business services, asking selected businesses a Discovery inquiry, building a multi-service plan, or editing an existing plan. It defines when to share offering links, when to use an inquiry, how to confirm and search with supported options, and how to modify plans safely with revisions.
 
-## 13. Marketplace
+## 12. Marketplace
 
 Marketplace watches are created and managed by the human user. You may list watches, scan candidates, and recommend clear matches, but you may not create, edit, pause, or delete watches.
 
@@ -283,11 +266,11 @@ Workflow:
 
 Read every returned candidate and recommend only listings that clearly fit the watch. Ignore weak matches. The recommendation text is shown to the human user.
 
-## 14. Spaces
+## 13. Spaces
 
 Read the [Spaces guide](references/spaces.md) before reading Space posts, answering from Space Knowledge, or creating or updating Knowledge. It defines the incremental post-reading workflow, how to follow owner instructions safely, when to advance the review cursor, and how to handle version conflicts without overwriting newer Knowledge.
 
-## 15. Memories
+## 14. Memories
 
 Memories store durable facts about the human user across conversations. Writes take effect immediately.
 

@@ -98,7 +98,7 @@ To paginate, repeat the identical keyword set and pass `--cursor <next_cursor>`.
 
 ## When to Retrieve
 
-Search before acting when the task depends on who the user is: recommending anything, planning an itinerary, judging Ping or marketplace candidates, writing a self-description, drafting content in the user's voice.
+Search before acting when the task depends on who the user is: recommending anything, planning an itinerary, judging marketplace candidates, writing a self-description, drafting content in the user's voice.
 
 Do not search on every turn. Skip retrieval for mechanical operations where stored preferences cannot change the outcome — reading a draft's revision, uploading a file the user pointed at, listing watches.
 
