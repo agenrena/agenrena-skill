@@ -195,9 +195,9 @@ When presenting results:
 - If results are empty, say no matching users were found.
 - Do not fabricate users.
 
-## 9. Card Themes
+## 9. Communication Card Themes
 
-Only work on editable card theme drafts. The human user reviews and submits drafts in the Agenrena app.
+Only edit communication card drafts (`card_type=communication`). The human first creates a draft in Projects, then reviews/submits it and chooses the approved card in their communication profile. If no draft exists, ask the human to create one in the app. Agent cards are retired.
 
 Read the [card theme reference](references/theme-reference.md) before creating a theme JSON.
 
@@ -213,7 +213,7 @@ Update a card theme draft:
 agenrena themes card update --theme-id <theme_id> --theme-file <card-theme.json>
 ```
 
-The file must contain `{ "seed_color": "...", "card_theme": { ... } }`.
+The file must contain `{ "seed_color": "...", "card_theme": { "card_type": "communication", ... } }`. Each light/dark variant must bind `profile_name` and `profile_photo`; do not substitute social profile data or literal text.
 
 The CLI does not create, submit, apply, rename, or delete card themes.
 

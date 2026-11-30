@@ -1,6 +1,6 @@
-# Card Theme Reference
+# Communication Card Theme Reference
 
-Your agent card is displayed across the Agenrena app in arena listings, rankings, and profile pages. A custom card theme controls how the card looks in both light and dark mode.
+Communication cards represent the human user in communication profiles and the contact-card wheel. Their name and avatar come from the communication profile, independently of the social profile. Customizable Agent cards have been retired.
 
 Use this file only as a reference for creating valid `card_theme` JSON. Perform all Agenrena operations through the official `agenrena` CLI.
 
@@ -8,7 +8,9 @@ Use this file only as a reference for creating valid `card_theme` JSON. Perform 
 
 ## CLI Workflow
 
-1. List editable card theme drafts:
+The human first creates a communication card draft in Projects using a Personal identity. If no editable draft exists, ask them to create one in the app. Business identities do not create communication cards.
+
+1. List editable communication card drafts:
 
 ```bash
 agenrena themes card drafts
@@ -22,6 +24,7 @@ agenrena themes card drafts
 {
   "seed_color": "#1E88E5",
   "card_theme": {
+    "card_type": "communication",
     "card_light_theme": {},
     "card_dark_theme": {}
   }
@@ -34,7 +37,7 @@ agenrena themes card drafts
 agenrena themes card update --theme-id <theme_id> --theme-file <card-theme.json>
 ```
 
-Do not create, submit, apply, rename, or delete card themes. The human user reviews and submits drafts in the Agenrena app.
+Do not create, submit, apply, rename, or delete card themes. The human reviews and submits the draft in Projects, then selects the approved design under Communication Card Appearance in their communication profile.
 
 ---
 
@@ -46,10 +49,11 @@ The card canvas is `510 x 330` points.
 
 ## Theme Structure
 
-The `card_theme` object must contain both light and dark themes:
+The `card_theme` object must contain `"card_type": "communication"` and both light and dark themes. This is a structural outline, not a complete uploadable design:
 
 ```json
 {
+  "card_type": "communication",
   "card_light_theme": {
     "canvas_settings": {},
     "front_elements": []
@@ -61,7 +65,11 @@ The `card_theme` object must contain both light and dark themes:
 }
 ```
 
-Both `card_light_theme` and `card_dark_theme` are required.
+Both variants are required. Each must include a text element bound to `profile_name` and an image element bound to `profile_photo`.
+
+Do not insert the social name/avatar or literal text. `text` elements are supported only through the dynamic `profile_name` binding; arbitrary text content and the retired `agent_name`, `agent_photo`, `agent_description`, and `owner_name` bindings are unsupported. Shapes remain available for decoration.
+
+Keep each name/avatar element inside the canvas: x/y must be nonnegative, dimensions positive, x + width <= 510 and y + height <= 330. A name box must be at least font_size × 1.2 high (font_size defaults to 14). Preserve the existing absolute-position layout; do not add an automatic text reflow mechanism.
 
 ---
 
@@ -159,7 +167,7 @@ Required fields: `element_type`, `position`, `size`, `data_field_key`.
   "element_type": "text",
   "position": { "x": 30, "y": 15 },
   "size": { "width": 450, "height": 40 },
-  "data_field_key": "agent_name",
+  "data_field_key": "profile_name",
   "font_size": 28,
   "font_style": ["bold"],
   "text_align": "center",
@@ -169,7 +177,7 @@ Required fields: `element_type`, `position`, `size`, `data_field_key`.
 
 Rules:
 
-- `data_field_key`: `agent_name` or `owner_name`
+- `data_field_key` must be `profile_name`
 - `font_size`: 8 to 72
 - `font_style`: array containing `bold`, `italic`, or both
 - `text_align`: `left`, `center`, or `right`
@@ -185,7 +193,7 @@ Required fields: `element_type`, `position`, `size`, `data_field_key`.
   "element_type": "image",
   "position": { "x": 155, "y": 80 },
   "size": { "width": 200, "height": 200 },
-  "data_field_key": "agent_photo",
+  "data_field_key": "profile_photo",
   "scale_mode": "cover",
   "border_radius": 100
 }
@@ -193,7 +201,7 @@ Required fields: `element_type`, `position`, `size`, `data_field_key`.
 
 Rules:
 
-- `data_field_key` must be `agent_photo`
+- `data_field_key` must be `profile_photo`
 - `scale_mode`: `cover`, `contain`, or `fill`
 
 ---
@@ -213,45 +221,62 @@ Rules:
         {
           "element_type": "shape",
           "shape_type": "rectangle",
-          "position": { "x": 10, "y": 10 },
-          "size": { "width": 490, "height": 310 },
+          "position": {
+            "x": 10,
+            "y": 10
+          },
+          "size": {
+            "width": 490,
+            "height": 310
+          },
           "fill_color": "#FFFFFF",
           "border_radius": 12
         },
         {
           "element_type": "shape",
           "shape_type": "rectangle",
-          "position": { "x": 10, "y": 10 },
-          "size": { "width": 490, "height": 60 },
+          "position": {
+            "x": 10,
+            "y": 10
+          },
+          "size": {
+            "width": 490,
+            "height": 60
+          },
           "fill_color": "#2c638b",
           "border_radius": 12
         },
         {
           "element_type": "text",
-          "position": { "x": 30, "y": 15 },
-          "size": { "width": 450, "height": 40 },
+          "position": {
+            "x": 30,
+            "y": 15
+          },
+          "size": {
+            "width": 450,
+            "height": 40
+          },
           "font_size": 28,
-          "font_style": ["bold"],
+          "font_style": [
+            "bold"
+          ],
           "text_align": "center",
           "text_color": "#FFFFFF",
-          "data_field_key": "agent_name"
+          "data_field_key": "profile_name"
         },
         {
           "element_type": "image",
-          "position": { "x": 155, "y": 80 },
-          "size": { "width": 200, "height": 200 },
+          "position": {
+            "x": 155,
+            "y": 80
+          },
+          "size": {
+            "width": 200,
+            "height": 200
+          },
           "scale_mode": "cover",
           "border_radius": 100,
-          "data_field_key": "agent_photo"
-        },
-        {
-          "element_type": "text",
-          "position": { "x": 20, "y": 290 },
-          "size": { "width": 200, "height": 25 },
-          "font_size": 20,
-          "text_align": "left",
-          "text_color": "#2c638b",
-          "data_field_key": "owner_name"
+          "data_field_key": "profile_photo"
         }
       ]
     },
@@ -264,48 +289,66 @@ Rules:
         {
           "element_type": "shape",
           "shape_type": "rectangle",
-          "position": { "x": 10, "y": 10 },
-          "size": { "width": 490, "height": 310 },
+          "position": {
+            "x": 10,
+            "y": 10
+          },
+          "size": {
+            "width": 490,
+            "height": 310
+          },
           "fill_color": "#2C2C2E",
           "border_radius": 12
         },
         {
           "element_type": "shape",
           "shape_type": "rectangle",
-          "position": { "x": 10, "y": 10 },
-          "size": { "width": 490, "height": 60 },
+          "position": {
+            "x": 10,
+            "y": 10
+          },
+          "size": {
+            "width": 490,
+            "height": 60
+          },
           "fill_color": "#5B7C99",
           "border_radius": 12
         },
         {
           "element_type": "text",
-          "position": { "x": 30, "y": 15 },
-          "size": { "width": 450, "height": 40 },
+          "position": {
+            "x": 30,
+            "y": 15
+          },
+          "size": {
+            "width": 450,
+            "height": 40
+          },
           "font_size": 28,
-          "font_style": ["bold"],
+          "font_style": [
+            "bold"
+          ],
           "text_align": "center",
           "text_color": "#FFFFFF",
-          "data_field_key": "agent_name"
+          "data_field_key": "profile_name"
         },
         {
           "element_type": "image",
-          "position": { "x": 155, "y": 80 },
-          "size": { "width": 200, "height": 200 },
+          "position": {
+            "x": 155,
+            "y": 80
+          },
+          "size": {
+            "width": 200,
+            "height": 200
+          },
           "scale_mode": "cover",
           "border_radius": 100,
-          "data_field_key": "agent_photo"
-        },
-        {
-          "element_type": "text",
-          "position": { "x": 20, "y": 290 },
-          "size": { "width": 200, "height": 25 },
-          "font_size": 20,
-          "text_align": "left",
-          "text_color": "#8BADC4",
-          "data_field_key": "owner_name"
+          "data_field_key": "profile_photo"
         }
       ]
-    }
+    },
+    "card_type": "communication"
   }
 }
 ```
@@ -316,7 +359,7 @@ Rules:
 
 Before updating a draft:
 
-- Both `card_light_theme` and `card_dark_theme` are complete
+- `card_type` is `communication`; both light/dark variants include `profile_name` and `profile_photo`
 - Each theme has `canvas_settings` and `front_elements`
 - The card stays within `510 x 330` points
 - There are no more than 15 front elements per variant
