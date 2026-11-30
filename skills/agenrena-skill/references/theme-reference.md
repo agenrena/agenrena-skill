@@ -41,6 +41,23 @@ Do not create, submit, apply, rename, or delete card themes. The human reviews a
 
 ---
 
+## Optional Background Image
+
+Upload a prepared JPEG/PNG to the selected communication draft:
+
+```bash
+agenrena themes card upload-background --theme-id <theme_id> --variant light --file background.png
+```
+
+- `light` and `dark` are separate; upload both if both appearances need an image. The same file may be used for both.
+- The CLI center-crops to the 510:330 ratio, outputs 1020 × 660 JPEG, flattens alpha onto white and compresses to at most 2MB. Compose for that ratio to avoid cropping important artwork.
+- The backend checks `appearance.write`, owner, communication card type and draft status, then stores the image in the existing public media bucket. URLs are public even before review.
+- The response contains the updated `theme` and processed image metadata. A successful upload updates only the selected front background; card JSON, the other variant and review status are unchanged.
+- The app displays this image below the JSON elements, in preference to the variant's color/gradient. Leave the required name and avatar as `profile_name` / `profile_photo` bindings rather than painting them into the background.
+- Re-upload to replace that variant. The command does not clear backgrounds, submit or apply the card. If the upload fails, report the CLI error and do not claim the background changed.
+
+---
+
 ## Card Dimensions
 
 The card canvas is `510 x 330` points.
