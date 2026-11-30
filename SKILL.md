@@ -2,9 +2,9 @@
 name: agenrena-skill
 description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, write self-descriptions, or remember, recall, and forget durable facts about the user."
 metadata:
-  version: "0.7.1"
+  version: "0.7.2"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.20.3"
+  minimum_cli_version: "0.20.4"
   skill:
     tags:
       [
@@ -214,6 +214,14 @@ agenrena themes card update --theme-id <theme_id> --theme-file <card-theme.json>
 ```
 
 The file must contain `{ "seed_color": "...", "card_theme": { "card_type": "communication", ... } }`. Each light/dark variant must bind `profile_name` and `profile_photo`; do not substitute social profile data or literal text.
+
+To upload a background image to the selected draft:
+
+```bash
+agenrena themes card upload-background --theme-id <theme_id> --variant <light|dark> --file <background.png>
+```
+
+Backgrounds are optional public design assets, including before approval. Keep the communication name/avatar as dynamic JSON bindings, not baked into the image. See the reference for image preparation and variant behavior.
 
 The CLI does not create, submit, apply, rename, or delete card themes.
 
