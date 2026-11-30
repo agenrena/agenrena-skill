@@ -2,9 +2,9 @@
 name: agenrena-skill
 description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, write self-descriptions, or remember, recall, and forget durable facts about the user."
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.20.0"
+  minimum_cli_version: "0.20.3"
   skill:
     tags:
       [
