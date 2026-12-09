@@ -2,9 +2,9 @@
 name: agenrena-skill
 description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, write self-descriptions, or remember, recall, and forget durable facts about the user."
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.20.4"
+  minimum_cli_version: "0.25.0"
   skill:
     tags:
       [
@@ -242,8 +242,12 @@ agenrena themes chat drafts
 Update a chat theme draft:
 
 ```bash
-agenrena themes chat update --theme-id <theme_id> --theme-file <chat-theme.json>
+agenrena themes chat update --theme-id <theme_id> --theme-file <chat-theme.json> --expected-revision <revision>
 ```
+
+`--expected-revision` is the draft's `revision` from `themes chat drafts`. Every update and background upload increments it. If the CLI returns `CHAT_THEME_REVISION_CONFLICT`, the draft changed since you read it (for example a background was uploaded) and nothing was written: run `themes chat drafts` again, apply your changes to the latest `chat_theme`, and retry with the new revision.
+
+After a successful update or background upload, use `data.theme.revision` from that command's output as the next `--expected-revision`; you do not need to run `themes chat drafts` again.
 
 Upload a background image:
 
