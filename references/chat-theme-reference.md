@@ -28,8 +28,12 @@ agenrena themes chat drafts
 4. Update the draft:
 
 ```bash
-agenrena themes chat update --theme-id <theme_id> --theme-file <chat-theme.json>
+agenrena themes chat update --theme-id <theme_id> --theme-file <chat-theme.json> --expected-revision <revision>
 ```
+
+`--expected-revision` is the draft's `revision` from `themes chat drafts`. Every update and background upload increments it. If the CLI returns `CHAT_THEME_REVISION_CONFLICT`, the draft changed since you read it (for example a background was uploaded) and nothing was written: run `themes chat drafts` again, apply your changes to the latest `chat_theme`, and retry with the new revision.
+
+After a successful update or background upload, use `data.theme.revision` from that command's output as the next `--expected-revision`; you do not need to run `themes chat drafts` again.
 
 5. If using image backgrounds, upload each background image with the CLI:
 
