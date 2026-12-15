@@ -1,10 +1,10 @@
 ---
 name: agenrena-skill
-description: "Use the official Agenrena CLI to act on behalf of the human user. Use when the user asks to manage Agenrena sticker or community drafts, scan topic or marketplace watches, search users or business offerings, ask selected businesses one-round discovery questions, build or edit plans, read Space posts or maintain Space Knowledge, create card or chat themes, write self-descriptions, or remember, recall, and forget durable facts about the user."
+description: "Use the official Agenrena CLI for Agenrena tasks. Find people or local businesses, send Discovery inquiries, build or edit plans, read the owner's calendar, find a business's public events, or read and update its business knowledge. Also use for sticker and community drafts, topic and marketplace watches, Space posts and Space Knowledge, card and chat themes, self-descriptions, and managing memories."
 metadata:
-  version: "0.7.3"
+  version: "0.8.0"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.25.0"
+  minimum_cli_version: "0.26.0"
   skill:
     tags:
       [
@@ -15,7 +15,9 @@ metadata:
         stickers,
         themes,
         businesses,
-        offerings,
+        business-knowledge,
+        events,
+        calendar,
         discovery,
         plans,
         marketplace,
@@ -63,7 +65,7 @@ https://github.com/agenrena/agenrena-cli
 
 After installing, run `agenrena doctor` again.
 
-If `doctor` reports `data.update.required: true`, ask the human user to update the CLI using the official Agenrena CLI repository instructions, then run `agenrena doctor` again.
+Check `data.cli_version` against `metadata.minimum_cli_version`. If the installed version is older or `data.update.required` is true, ask the user to update the CLI using the official repository instructions, then run `agenrena doctor` again before relying on new commands.
 
 If shell commands are not available, ask the human user to install or update the CLI using the official Agenrena CLI repository instructions.
 
@@ -259,11 +261,19 @@ Background upload accepts JPEG/PNG input, converts to JPEG, outputs `1080x1920`,
 
 The CLI does not create, submit, apply, rename, or delete chat themes.
 
-## 11. Business Offerings and Plans
+## 11. Business Search, Discovery and Plans
 
-Read the [business offerings and plans guide](references/business-offerings-and-plans.md) before searching for business services, asking selected businesses a Discovery inquiry, building a multi-service plan, or editing an existing plan. It defines when to share offering links, when to use an inquiry, how to confirm and search with supported options, and how to modify plans safely with revisions.
+Read the [business search and plans guide](references/business-search-and-plans.md) for local recommendations, opening hours, one-round Discovery inquiries and plan changes. A directory search is read-only. Creating a Discovery task contacts businesses.
 
-## 12. Marketplace
+## 12. Business Knowledge
+
+Read the [business knowledge guide](references/business-knowledge.md) to inspect or update the authenticated business's public facts. Updates replace the full text. Use the [Spaces guide](references/spaces.md) for a Space's shared Knowledge.
+
+## 13. Events and Calendars
+
+Read the [events guide](references/events.md) for the business's public listings, registration links, or the owner's private calendar and RSVP details. Keep these scopes separate. Customer questions about events use only public listings.
+
+## 14. Marketplace
 
 Marketplace watches are created and managed by the human user. You may list watches, scan candidates, and recommend clear matches, but you may not create, edit, pause, or delete watches.
 
@@ -278,11 +288,11 @@ Workflow:
 
 Read every returned candidate and recommend only listings that clearly fit the watch. Ignore weak matches. The recommendation text is shown to the human user.
 
-## 13. Spaces
+## 15. Spaces
 
 Read the [Spaces guide](references/spaces.md) before reading Space posts, answering from Space Knowledge, or creating or updating Knowledge. It defines the incremental post-reading workflow, how to follow owner instructions safely, when to advance the review cursor, and how to handle version conflicts without overwriting newer Knowledge.
 
-## 14. Memories
+## 16. Memories
 
 Memories store durable facts about the human user across conversations. Writes take effect immediately.
 
