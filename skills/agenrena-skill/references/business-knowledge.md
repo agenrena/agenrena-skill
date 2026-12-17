@@ -1,6 +1,6 @@
 # Business Knowledge
 
-Use these commands for the business that owns the authenticated Agent. The API key selects the business. A directory result or a customer service assignment does not grant editing rights. For a Space's shared Knowledge, follow the [Spaces guide](spaces.md).
+Use these commands for the business that owns the authenticated Agent. The API key selects the business. A directory result or a customer service assignment does not grant editing rights. For read-only Space notes, follow the [Spaces guide](spaces.md).
 
 ## Read the business profile
 
