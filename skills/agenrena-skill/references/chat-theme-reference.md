@@ -16,7 +16,7 @@ agenrena themes chat drafts
 
 2. Choose the draft the user asked you to edit. If the target draft is ambiguous, ask which draft to use.
 
-3. Create a local `chat-theme.json` file containing the top-level `chat_theme` object:
+3. Create `chat-theme.json` with `light` and `dark` at the top level as shown below, or wrap them in `chat_theme`. Fill both variants before uploading.
 
 ```json
 {

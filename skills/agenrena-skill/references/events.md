@@ -21,14 +21,14 @@ agenrena events public --query "Coffee" --start 2027-01-09T00:00:00+08:00 --end 
 - Read up to five events per page in start order. CLI results are in `data.events` and `data.next_offset`. The bridge tool returns `events` and `next_offset` directly.
 - If more results are needed, repeat the same filters with the returned `--offset` value. Stop at a null `next_offset`. If a lookup fails, say availability could not be verified. An empty page means no matches on that page.
 
-Give the event's local time using `starts_at`, `ends_at` when present and `timezone`. Copy the exact `share_url` for the selected event. Offer registration only when `accepts_registration` is true. Registration mode never establishes price. Quote a price only when the listing states one.
+Give the event's local time using `starts_at`, `ends_at` when present and `timezone`. Copy the exact `share_url` for the selected event. Offer in-app registration only when `accepts_registration` is true. For external registration, check `mode` separately. Quote a price only when the listing states one.
 
 | Returned value | How to explain it |
 | --- | --- |
+| `mode: external` | Share the exact `registration_url` when present, even if `accepts_registration` is false. Use the description for participation details. If the URL is missing, never invent one or present `share_url` as a registration link. |
 | `mode: approval` | Applications require review. Even with zero seats and `status: full`, applications may still be accepted. Never promise a seat. |
 | `mode: free` | Walk-in attendance. Admission may still cost money. |
-| `seats_left: null` | Walk-in or unlimited capacity. Avoid quoting a numeric count. |
-| `accepts_registration: false` | The link is for information. Do not invite the customer to register. |
+| `seats_left: null` | No seat count is available. Do not infer availability or unlimited capacity. |
 
 ## Owner's private calendar
 

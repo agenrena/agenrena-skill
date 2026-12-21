@@ -18,7 +18,7 @@ agenrena themes card drafts
 
 2. Choose the draft the user asked you to edit. If the target draft is ambiguous, ask which draft to use.
 
-3. Create a local `card-theme.json` file containing both `seed_color` and `card_theme` at the top level:
+3. Create `card-theme.json` with the bare card theme object to preserve the current seed color. To change the seed color, wrap the theme as shown below. Fill both variants before uploading.
 
 ```json
 {

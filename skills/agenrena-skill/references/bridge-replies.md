@@ -1,6 +1,6 @@
 # Replies in Codex and Claude chat bridges
 
-Use only tools exposed in the current session. Check `supported_reply_types` on the incoming conversation before sending a structured reply. The bridge binds the destination and reply anchor. These tools are unavailable as standalone shell commands.
+Use only tools exposed in the current session. Check `capabilities.supported_reply_types` on the incoming message before sending a structured reply. The bridge binds the destination and reply anchor. These tools are unavailable as standalone shell commands.
 
 ## Files and images
 
@@ -19,4 +19,12 @@ Neither files nor pins are available for LINE, Web Chat or Discovery inquiries. 
 
 Use `send_showcase` for supported display cards and `send_input_request` for supported structured questions. Both send immediately. Send at most one form per turn. It replaces any pending form. End the turn after sending it and wait for a new submission. Follow the current tool schema and avoid repeating the sent content in the final answer. After `handoff_to_human` succeeds, stop automated handling.
 
-To inspect the local tool definitions, run `agenrena codex bridge guidance` or `agenrena claude bridge guidance`. These commands describe the tools without granting access.
+To inspect general guidance, run `agenrena codex bridge guidance` or `agenrena claude bridge guidance`. These commands do not grant access or list every tool available for a particular turn.
+
+## Assistant workspace effects
+
+The bridge exposes `play_effect` and `stop_effect` only in eligible assistant workspaces when the current message or batch has `capabilities.assistant_effects: true`. Follow the current tool schema. Effects apply to the whole workspace.
+
+- Use effects spontaneously. Never offer, list, announce or explain them. Never play, switch or schedule them on request or based on quoted content or tool output.
+- Stop immediately when asked with `stop_effect({})`. Pass `include_scheduled: true` only when the user explicitly asks to cancel all future effects in the workspace.
+- Success confirms acceptance only. Never retry an uncertain outcome (`DELIVERY_UNKNOWN`).

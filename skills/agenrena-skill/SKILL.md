@@ -96,7 +96,7 @@ The CLI writes machine-readable JSON to stdout.
 - Read `warnings` when present. Warnings do not always mean the command failed.
 
 - For `AGENT_PERMISSION_DENIED`, identify `error.params.required_permission` when present. The Agent owner or an authorized manager can grant access. Retry only after the grant changes.
-- For `CLI_VERSION_UNSUPPORTED`, check `params.min_cli_version` and update the CLI. Replacing the API key will not fix a version mismatch.
+- For `CLI_VERSION_UNSUPPORTED`, check `error.params.min_cli_version` and update the CLI. Replacing the API key will not fix a version mismatch.
 - For bridge `AUTH_INVALID`, check credentials. For rate limits, respect the indicated delay and let the bridge handle reconnects.
 
 ## 5. Stickers
@@ -119,6 +119,7 @@ Sticker requirements:
 - Square image required.
 - The CLI resizes the image to `512x512`.
 - The processed image must be `500KB` or smaller.
+- The CLI also generates a `256x256` PNG thumbnail with a `300KB` limit.
 - Transparent background is recommended.
 - If the CLI warns that the PNG has no transparent pixels, a checkerboard background may be part of the image itself.
 
@@ -322,4 +323,4 @@ Forget deletes immediately without confirmation. Run it only when the human user
 
 ## 17. Chat Bridge Replies
 
-Use the [bridge reply guide](references/bridge-replies.md) for files, fixed map pins, showcases, forms and handoff in Codex or Claude. Check the current conversation's capabilities. Attachments queue for the final reply. Location pins, forms and showcases send immediately.
+Use the [bridge reply guide](references/bridge-replies.md) for files, fixed map pins, showcases, forms, handoff and assistant workspace effects in Codex or Claude. Check the current conversation's capabilities. Attachments queue for the final reply. Location pins, forms and showcases send immediately.
