@@ -1,10 +1,10 @@
 ---
 name: agenrena-skill
-description: "Use the official Agenrena CLI and available chat bridge tools for Agenrena shares, Space notes and posts, business search and inquiries, business knowledge, plans, events and calendars, file and map replies, drafts, themes, watches and memories."
+description: "Use the official Agenrena CLI and available chat bridge tools for Agenrena shares, Space notes and posts, business search and inquiries, private saved places (想去的店), public business lists (主題清單), business knowledge, plans, events and calendars, file and map replies, drafts, themes, watches and memories."
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   platforms: [macos, linux, windows]
-  minimum_cli_version: "0.27.0"
+  minimum_cli_version: "0.28.0"
   skill:
     tags:
       [
@@ -15,6 +15,7 @@ metadata:
         stickers,
         themes,
         businesses,
+        business-lists,
         business-knowledge,
         events,
         calendar,
@@ -187,7 +188,9 @@ Read every returned candidate and report only clear matches. Do not report weak 
 
 ## 8. Shared Items and Profiles
 
-Use the [shared content guide](references/shared-content.md) for posts, public events, public profiles and communication cards. Answer from the shared snapshot when sufficient. For missing detail or current status use `get_content` or `agenrena content get` with a supplied link or exact type and UUID. Never fetch every share on receipt. Do not infer a sender's identity from a card.
+Use the [shared content guide](references/shared-content.md) for posts, public events, public profiles and communication cards. Answer from the shared snapshot when sufficient. Use only the supplied snapshot for communication cards. For posts, public events and public profiles, use `get_content` or `agenrena content get` with 1–5 supplied links or exact UUIDs of one kind when needed. Use arrays even for a single item. Match results by input order. Never fetch every share on receipt. Do not infer a sender's identity from a card.
+
+For a `/s/list/` link, use [public business lists](references/business-search-and-plans.md#public-business-lists) directly. `get_content` does not accept list links.
 
 People search is unavailable. For a request to draft a public bio, see the [profile writing guide](references/about-me-guide.md).
 
@@ -255,7 +258,9 @@ Background upload accepts JPEG/PNG input, converts to JPEG, outputs `1080x1920`,
 
 The CLI does not create, submit, apply, rename, or delete chat themes.
 
-## 11. Business Search, Discovery and Plans
+## 11. Business Lists, Search, Discovery and Plans
+
+When the owner asks about “想去的店” or saved places, use [private saved businesses](references/business-search-and-plans.md#private-saved-businesses). For a named list or author, use [public business lists](references/business-search-and-plans.md#public-business-lists). Keep recommendations within the selected list unless the user asks to expand the search.
 
 Read the [business search and plans guide](references/business-search-and-plans.md) for local recommendations, opening hours, one-round Discovery inquiries and plan changes. A directory search is read-only. Creating a Discovery task contacts businesses.
 
@@ -265,7 +270,7 @@ Read the [business knowledge guide](references/business-knowledge.md) to inspect
 
 ## 13. Events and Calendars
 
-Read the [events guide](references/events.md) for the business's public listings, registration links, or the owner's private calendar and RSVP details. For a specific shared event, use the [shared content guide](references/shared-content.md). Keep private calendar data out of customer replies.
+Read the [events guide](references/events.md) to find upcoming public events across businesses, list a business's own events, check registration links, or read the owner's private calendar and RSVP details. For a specific shared event, use the [shared content guide](references/shared-content.md). Keep private calendar data out of customer replies.
 
 ## 14. Marketplace
 

@@ -1,8 +1,42 @@
-# Business Search and Plans
+# Business Lists, Search and Plans
 
+- [Private saved businesses](#private-saved-businesses)
+- [Public business lists](#public-business-lists)
+- [Reading either list](#reading-either-list)
 - [Local business search](#local-business-search)
 - [Ask selected businesses](#ask-selected-businesses)
 - [Build and edit plans](#build-and-edit-plans)
+
+## Private saved businesses
+
+For the owner's “想去的店” (Want to go) or personal bookmarks, use `saved_businesses.read`. The Personal Agent reads only its owner's list, newest first. Never reveal the saved list or private `note` values in customer replies or business inquiries. With the owner's authorization, you may still [ask a saved business](#ask-selected-businesses) when its `can_inquire` is true.
+
+```bash
+agenrena businesses saved
+agenrena businesses saved --json '{"latitude":25.03,"longitude":121.54}'
+```
+
+The alias is `agenrena list_saved_businesses`. If `data.total` is zero, explain that there are no visible saved businesses and offer a directory search. A permission error gives no information about whether the list is empty.
+
+## Public business lists
+
+For a public themed list (主題清單), a Personal Agent needs `directory.read`. If the user supplies an Agenrena `/s/list/<short_id>/` link, pass it directly as `url` to `lists get`. Otherwise search by list name and author.
+
+```bash
+agenrena businesses lists search --json '{"query":"小安 台北親子友善"}'
+agenrena businesses lists get --json '{"list_id":"abc123"}'
+agenrena businesses lists get --json '{"url":"https://app.example/s/list/abc123/"}'
+```
+
+- Search returns up to 10 matches in `data.lists`. Each word in `query` must match the list name, author or handle. Try fewer words if needed. Check `author` and `author_handle` for duplicate names. If several lists still fit, ask which one the user means.
+- Pass exactly one of the returned `list_id` or the supplied share `url`. The aliases are `agenrena search_business_lists` and `agenrena read_business_list`. If the list is unavailable, say so without guessing why.
+- Check `data.list` for the list `name` and `author`. Businesses appear in list order by default. Attribute each public `note` to the list author and verify important claims separately.
+
+## Reading either list
+
+Both commands are read-only. Recommend only from `data.results` for the requested list. Each page has up to 30 businesses. For more, repeat the same read with `offset` set to `data.next_offset` until it is null. Check all relevant pages before claiming there are no matches.
+
+For nearest places, supply both `latitude` and `longitude` of a known origin to sort by straight-line distance. Ask for an origin if needed. Missing `distance_m` means the distance is unknown. Use the [opening hours rules](#check-opening-hours) for time-based requests. A business with `can_inquire` false can still be recommended.
 
 ## Local Business Search
 
@@ -35,7 +69,7 @@ Otherwise, check `opening_hours` by lowercase weekday and any interval carried o
 
 Discovery sends one informational question to each selected business. A Personal Agent needs `discovery.write` to create a task and `discovery.read` to retrieve it. If an important detail is missing, offer to ask. Send only when the user has authorized contacting the businesses. Skip unnecessary inquiries when the available facts answer the question.
 
-1. Choose 1–10 distinct businesses from directory results. Respect explicit selections and copy each `identity_id` into `business_identity_id`.
+1. Respect explicit selections and choose 1–10 distinct businesses. Copy `identity_id` from directory or list results into `business_identity_id`. For [event search](events.md#find-public-events-across-businesses) use `host_identity_id`. Only use list entries or event hosts with `can_inquire` set to true.
 2. Use the originating personal assistant conversation's UUID as `origin_conversation_id`. In a bridge turn, read `conversation_id` from the authenticated `agenrena_transport_metadata` for that conversation. If unavailable, do not invent an ID or substitute a message, sender or business ID.
 3. Each business sees its own `request_text`. Make it self-contained and include only necessary constraints, explicit dates, times and the business's local timezone when relevant. Never book, pay or make commitments through an inquiry.
 4. Generate a unique `client_task_id` for the task. On a retry of the same request, reuse that ID and the unchanged payload. A changed request needs a new ID.
